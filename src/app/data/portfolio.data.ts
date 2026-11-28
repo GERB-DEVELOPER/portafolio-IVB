@@ -128,9 +128,9 @@ export const TIMELINE: TimelineItem[] = [
   {
     type: 'education',
     title: 'Desarrollo de Sistemas de Información',
-    place: 'Instituto de Educación Superior',
+    place: 'Instituto de Educación Superior Tecnologico Publico "argentina"',
     period: '2024 - Actualidad',
-    description: 'Programación orientada a objetos, bases de datos, servicios web y desarrollo de aplicaciones.',
+    description: 'Programación orientada a objetos, bases de datos, servicios web, Analisis de Datos,Arquitectura de Software y desarrollo de aplicaciones.',
     current: true,
   },
   {
@@ -199,3 +199,86 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
 ];
+/* =========================================================
+   PROYECTOS
+   ========================================================= */
+
+/** Molde de un proyecto */
+export interface Project{
+  title: string;          // nombre del proyecto
+  description: string;    // qué hace, en una o dos líneas
+  year: number;           // año (número)
+  tech: string[];         // tecnologías usadas: se usan para el filtro
+  image?: string;         // opcional: captura en public/projects/
+  repoUrl?: string;       // opcional: enlace al código en GitHub
+  demoUrl?: string;       // opcional: enlace a la versión publicada
+  featured?: boolean;     // opcional: true para marcarlo como destacado
+}
+/** Tus proyectos: los mejores primero */
+export const PROJECTS: Project[] = [
+  {
+    title: 'API de Gestión de Ventas',
+    description: 'API REST para registrar clientes, productos y ventas, con validaciones y manejo de errores.',
+    year: 2025,
+    tech: ['Java', 'Spring Boot', 'PostgreSQL'],
+    image:'project/api-ventas.png',
+    repoUrl: 'https://github.com/GERB-DEVELOPER/sistema-gestion',
+    featured: false,
+  }
+  ,
+  {
+    title: 'Portafolio personal',
+    description: 'Este sitio: portafolio profesional con navegación, animaciones y diseño responsive.',
+    year: 2026,
+    tech: ['Angular', 'TypeScript', 'CSS'],
+    image:'project/portafolio.png',
+    repoUrl: 'https://github.com/GERB-DEVELOPER/portafolio',
+    demoUrl:'https://gerb-developer.github.io/portafolio/',
+    featured: false,
+  },
+  {
+    title: 'Gestor de tareas',
+    description: 'API para crear, completar y listar tareas, con base de datos y documentación automática.',
+    year: 2025,
+    tech: ['Python', 'FastAPI', 'PostgreSQL'],
+        image:'project/gestor-tareas.png',
+    repoUrl: 'https://github.com/GERB-DEVELOPER/StreamViu',
+  },
+  {
+    title: 'Sistema de ventas en consola',
+    description: 'Programa de consola con programación orientada a objetos: productos, carrito y boleta.',
+    year: 2024,
+    tech: ['Java'],
+        image:'project/ventas-consola.png',
+    repoUrl: 'https://github.com/GERB-DEVELOPER/EventosCulturalesExpo',
+    featured:true,
+  },
+  {
+    title: 'Landing page de una cafetería',
+    description: 'Página informativa con menú, ubicación y formulario de contacto.',
+    year: 2024,
+    tech: ['HTML', 'CSS'],
+    image: 'project/landing-cafeteria.png',
+        repoUrl:'https://github.com/GERB-DEVELOPER/Solitario-Animado',
+    featured:true,
+  },
+
+];
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+   export interface ContactInfo {
+  title: string;
+  text: string;
+  email: string;
+  location: string;
+  availability: string;
+}
+/** Tu información de contacto */
+export const CONTACT: ContactInfo = {
+  title: 'Hablemos',
+  text: '¿Tienes una propuesta, una oportunidad de prácticas o una pregunta sobre mis proyectos? Escríbeme y te responderé pronto.',
+  email: 'ramirezberrocalgiovanni@gmail.com',
+  location: ' Calle Marcahuasi # 190 La Molina,Lima,Perú',
+  availability: 'Disponible para prácticas',
+}

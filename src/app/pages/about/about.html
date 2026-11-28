@@ -77,7 +77,7 @@
         <div class="skills-grid">
             <!-- @for de afuera: un grupo por tarjeta -->
             @for (group of skillGroups; track group.title) {
-            <article class="card skill-group">
+            <article class="card skill-group" appReveal>
                 <h3 class="skill-group-title">
                     <i class="bi {{ group.icon }}"></i> {{ group.title }}
                 </h3>
@@ -85,7 +85,7 @@
                 <ul class="skill-list">
                     <!-- @for de adentro: las habilidades de ESE grupo -->
                     @for (skill of group.skills; track skill.name; let i = $index) {
-                    <li>
+                    <li class="timeline-item" [class.is-current]="skill.name" appReveal [revealDelay]="$index * 100">
                         <div class="skill-header">
                             <span>{{ skill.name }}</span>
                             <span class="skill-level">{{ skill.level }}%</span>
@@ -94,7 +94,8 @@
                         <!-- Barra: el riel gris y el relleno de color -->
                         <div class="skill-bar" role="progressbar" [attr.aria-label]="skill.name"
                             [attr.aria-valuenow]="skill.level" aria-valuemin="0" aria-valuemax="100">
-                            <div class="skill-fill" [style.width.%]="skill.level" [style.animation-delay.ms]="i * 150">
+                            <div class="skill-fill" [style.width.%]="skill.level"
+                                [style.transsition-delay.ms]="300+i * 150">
                             </div>
                         </div>
                     </li>

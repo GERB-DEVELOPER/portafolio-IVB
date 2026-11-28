@@ -1,11 +1,13 @@
 import { Component, OnDestroy, OnInit, signal  } from '@angular/core';
 import { RouterLink } from '@angular/router';             // NUEVO: el botón "Ver proyectos" usa routerLink
 import { HIGHLIGHTS, PROFILE } from '../../data/portfolio.data';
+import { Reveal } from '../../shared/reveal';
+
    // NUEVO: los datos personales
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],                                  // NUEVO
+  imports: [RouterLink, Reveal],                                  // NUEVO
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

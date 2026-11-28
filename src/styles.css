@@ -10,6 +10,8 @@
     /* botones, enlaces, destacados */
     --color-primary-hover: #1D4ED8;
     /* primario más oscuro, para el hover */
+    --color-error: #DC2626;
+    /* rojo para errores de formulario */
     --color-accent: #06B6D4;
     /* SOLO decorativo: líneas, íconos, detalles */
     /* colores neutros */
@@ -103,6 +105,49 @@
     --color-accent: #F97316;
 }
 
+/* ==========================================================
+   MODO OSCURO
+   Se activa con <html data-theme="dark">
+   ========================================================== */
+
+/* Neutros oscuros y primario claro (paleta azul por defecto) */
+
+:root[data-theme="dark"] {
+    --color-bg: #0B1120;
+    --color-surface: #111827;
+    --color-text: #F1F5F9;
+    --color-text-muted: #94A3B8;
+    --color-border: #1E293B;
+    --color-on-primary: #0B1120;
+    --color-error: #F87171;
+
+    --color-primary: #60A5FA;
+    /* azul claro */
+    --color-primary-hover: #93C5FD;
+
+    /* Sombras más fuertes: sobre fondo oscuro, las suaves no se ven */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Primario claro de cada paleta en modo oscuro */
+:root[data-theme="dark"][data-palette="esmeralda"] {
+    --color-primary: #34D399;
+    --color-primary-hover: #6EE7B7;
+}
+
+:root[data-theme="dark"][data-palette="violeta"] {
+    --color-primary: #A78BFA;
+    --color-primary-hover: #C4B5FD;
+}
+
+:root[data-theme="dark"][data-palette="grafito"] {
+    --color-primary: #E4E4E7;
+    --color-primary-hover: #FFFFFF;
+}
+
+
 
 
 /* NUEVO: RESET. Borra los estilos que el navegador pone por defecto */
@@ -133,6 +178,7 @@ body {
     /* espacio entre líneas */
     -webkit-font-smoothing: antialiased;
     /*  letras más nítidas */
+    transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 /* NUEVO: las imágenes nunca se salen de su contenedor */
@@ -311,4 +357,20 @@ p {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* ==========================================================
+   ANIMACIÓN AL HACER SCROLL (directiva appReveal)
+   ========================================================== */
+/* Antes de aparecer: invisible y 32px más abajo */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* Al entrar en pantalla */
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
